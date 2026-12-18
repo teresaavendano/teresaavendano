@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+{% include "head.njk" %}
+  <title>Sobre mí</title>
+  <link rel="stylesheet" href="/css/styleabout.css" />
+  <link rel="stylesheet" href="/css/stylefooter.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="text-block">
+      {{ content | safe }}
+    </div>
+    {%- if imagen %}
+    <div class="image-block">
+      <img src="{{ imagen }}" alt="Teresa Avendaño">
+    </div>
+    {%- endif %}
+  </div>
+{% include "footer.njk" %}
+</body>
+</html>

@@ -1,0 +1,9 @@
+---
+permalink: /lista/
+---
+{%- set tituloLista = "Proyectos" -%}
+{%- set tituloPestana = "Lista de Proyectos" -%}
+{#- Como en la web original, en la lista completa la última tarjeta se alarga más. -#}
+{%- set extraUltimaTarjeta = 1000 -%}
+{%- set itemsLista = collections.categoriasArbol | todosLosItems -%}
+{% include "lista.njk" %}
