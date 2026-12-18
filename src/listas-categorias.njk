@@ -1,0 +1,10 @@
+---
+pagination:
+  data: collections.categoriasArbol
+  size: 1
+  alias: cat
+permalink: "/lista-{{ cat.slug }}/"
+---
+{%- set tituloLista = cat.titulo -%}
+{%- set itemsLista = cat.items -%}
+{% include "lista.njk" %}

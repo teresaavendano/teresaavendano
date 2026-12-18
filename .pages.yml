@@ -1,0 +1,200 @@
+# Configuración del panel de edición (Pages CMS: https://app.pagescms.org)
+# Estructura: Categoría  >  Grupo (opcional)  >  Proyecto
+
+media:
+  input: src/assets
+  output: /assets
+  categories: [image]
+  rename: safe
+
+content:
+  - name: proyectos
+    label: Proyectos
+    icon: Folder01
+    type: collection
+    path: src/contenido/proyectos
+    exclude: [proyectos.11tydata.js]
+    filename: '{tarjeta}.md'
+    create:
+      label: Nuevo proyecto
+    view:
+      primary: tarjeta
+      fields: [tarjeta, fecha, publicado]
+      sort: [tarjeta, fecha, orden]
+      search: [tarjeta, subtitulo]
+    fields:
+      - name: tarjeta
+        label: Nombre en la tarjeta
+        type: string
+        required: true
+        description: 'Texto que aparece en la tarjeta de las listas. Ej.: **Artículos / Substack** o, dentro de un grupo, **La Marea 2**.'
+      - name: titulo
+        label: Título (línea 1 de la página)
+        type: string
+        required: true
+        description: 'Ej.: **Artículos /**'
+      - name: subtitulo
+        label: Subtítulo (línea 2 de la página)
+        type: string
+        required: true
+        description: 'Ej.: **Yo tenía una casa - La Marea**'
+      - name: fecha
+        label: Año
+        type: string
+        description: 'Ej.: **2025** o **2023 - 2025** (en las tarjetas se muestra sin espacios).'
+      - name: color
+        label: Color
+        type: string
+        required: true
+        default: '#CED3D7'
+        description: 'Color de fondo en formato hexadecimal, p. ej. **#6BB7DE**.'
+        pattern:
+          regex: '^#[0-9A-Fa-f]{6}$'
+          message: 'Usa el formato #RRGGBB, por ejemplo #6BB7DE'
+      - name: grupo
+        label: Grupo
+        type: reference
+        description: 'Si pertenece a un grupo (p. ej. La Marea), elígelo aquí. Si no, déjalo vacío y elige una categoría.'
+        options:
+          collection: grupos
+          label: '{titulo}'
+          search: titulo
+      - name: categoria
+        label: Categoría
+        type: reference
+        description: 'Solo para proyectos **sin grupo**. Si tiene grupo, se usa la categoría del grupo.'
+        options:
+          collection: categorias
+          label: '{titulo}'
+          search: titulo
+      - name: orden
+        label: Orden en la lista
+        type: number
+        description: 'Número más bajo = más arriba.'
+      - name: publicado
+        label: Publicado
+        type: boolean
+        default: true
+        description: 'Desmárcalo para ocultar el proyecto sin borrarlo.'
+      - name: body
+        label: Texto
+        type: rich-text
+        options:
+          media: false
+      - name: videos
+        label: Vídeos de YouTube
+        type: string
+        list: true
+        description: 'Pega el enlace normal de YouTube (https://www.youtube.com/watch?v=...).'
+      - name: imagenes
+        label: Imágenes
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{index}. {imagen}'
+        fields:
+          - name: imagen
+            label: Imagen
+            type: image
+            options:
+              maxsize: 5MB
+          - name: enlace
+            label: Enlace (opcional)
+            type: string
+            description: 'Si se rellena, al pulsar la imagen se abre este enlace (p. ej. un artículo de Substack).'
+
+  - name: grupos
+    label: Grupos
+    icon: Folder02
+    type: collection
+    path: src/contenido/grupos
+    exclude: [grupos.11tydata.json]
+    filename: '{titulo}.md'
+    create:
+      label: Nuevo grupo
+    view:
+      primary: titulo
+      fields: [titulo, fecha]
+    fields:
+      - name: titulo
+        label: Nombre en la tarjeta
+        type: string
+        required: true
+        description: 'Ej.: **Artículos / La Marea**. Con 2 o más proyectos, el grupo muestra su propia lista; con 1, la tarjeta lleva directamente al proyecto.'
+      - name: fecha
+        label: Año
+        type: string
+      - name: color
+        label: Color
+        type: string
+        required: true
+        default: '#CED3D7'
+        pattern:
+          regex: '^#[0-9A-Fa-f]{6}$'
+          message: 'Usa el formato #RRGGBB, por ejemplo #6BB7DE'
+      - name: categoria
+        label: Categoría
+        type: reference
+        required: true
+        options:
+          collection: categorias
+          label: '{titulo}'
+          search: titulo
+      - name: orden
+        label: Orden en la lista
+        type: number
+
+  - name: categorias
+    label: Categorías
+    icon: Menu01
+    type: collection
+    path: src/contenido/categorias
+    exclude: [categorias.11tydata.json]
+    filename: '{titulo}.md'
+    create:
+      label: Nueva categoría
+    view:
+      primary: titulo
+      fields: [titulo, orden]
+    fields:
+      - name: titulo
+        label: Nombre
+        type: string
+        required: true
+        description: 'La lista se publica en /lista-<nombre-del-archivo>/. Para que aparezca en la portada hace falta añadir su dibujo.'
+      - name: orden
+        label: Orden
+        type: number
+
+  - name: paginas
+    label: Páginas
+    type: group
+    items:
+      - name: sobre-mi
+        label: Sobre mí
+        type: file
+        path: src/contenido/paginas/sobre-mi.md
+        operations:
+          delete: false
+        fields:
+          - name: imagen
+            label: Foto
+            type: image
+          - name: body
+            label: Texto
+            type: rich-text
+            options:
+              media: false
+      - name: contacto
+        label: Contacto
+        type: file
+        path: src/contenido/paginas/contacto.md
+        operations:
+          delete: false
+        fields:
+          - name: body
+            label: Texto
+            type: rich-text
+            options:
+              media: false

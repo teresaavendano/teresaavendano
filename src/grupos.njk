@@ -1,0 +1,24 @@
+---
+pagination:
+  data: collections.gruposArbol
+  size: 1
+  alias: grupo
+permalink: "{{ grupo.urlPropia }}"
+---
+{%- if grupo.proyectos.length == 1 -%}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>{{ grupo.titulo }}</title>
+</head>
+<body>
+  <a class="redir" href="{{ grupo.proyectos[0].url }}">{{ grupo.proyectos[0].titulo }}</a>
+  <script>location.replace(document.querySelector("a.redir").href);</script>
+</body>
+</html>
+{%- else -%}
+{%- set tituloLista = grupo.titulo -%}
+{%- set itemsLista = grupo.proyectos -%}
+{% include "lista.njk" %}
+{%- endif %}

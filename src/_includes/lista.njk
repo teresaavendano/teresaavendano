@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+{% include "head.njk" %}
+  <title>{{ tituloPestana or tituloLista }}</title>
+  <link rel="stylesheet" href="/css/styleslist.css">
+  <link rel="stylesheet" href="/css/stylefooter.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>{{ tituloLista }}</h1>
+      <div class="divider"></div>
+    </div>
+    <div class="proyectos" id="contenedor-proyectos" data-extra="{{ extraUltimaTarjeta or 0 }}">
+      {%- for item in itemsLista %}
+      <a class="tarjeta" href="{{ item.url }}" style="background-color: {{ item.color }};">
+        <span>{{ item.titulo }}</span>
+        <span class="año">{{ item.fecha | fechaTarjeta }}</span>
+      </a>
+      {%- else %}
+      <p style="margin-left:40px;font-family:Helvetica,sans-serif;">Todavía no hay proyectos aquí.</p>
+      {%- endfor %}
+    </div>
+  </div>
+{% include "footer.njk" %}
+  <script src="/js/tarjetas.js"></script>
+</body>
+</html>
