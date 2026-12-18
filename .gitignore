@@ -1,3 +1,7 @@
 node_modules/
 _site/
 .DS_Store
+
+# Fotos originales y optimizadas que se preparan en local antes de subirlas desde el panel
+optimize/
+optimizadas/
