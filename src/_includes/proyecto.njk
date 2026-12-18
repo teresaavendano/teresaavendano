@@ -1,3 +1,25 @@
+{#- Cuadrícula de imágenes; cada imagen puede llevar enlace y pie propios. -#}
+{%- macro galeria(lista, altPorDefecto) %}
+    <div class="gallery">
+      {%- for img in lista %}
+      {%- set foto %}
+        {%- if img.enlace -%}
+        <a href="{{ img.enlace }}" target="_blank" rel="noopener"><img src="{{ img.imagen }}" alt="{{ img.pie or altPorDefecto }}"></a>
+        {%- else -%}
+        <img src="{{ img.imagen }}" alt="{{ img.pie or altPorDefecto }}">
+        {%- endif -%}
+      {%- endset %}
+      {%- if img.pie %}
+      <figure>
+        {{ foto | safe }}
+        <figcaption>{{ img.pie }}</figcaption>
+      </figure>
+      {%- else %}
+      {{ foto | safe }}
+      {%- endif %}
+      {%- endfor %}
+    </div>
+{%- endmacro %}
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -26,7 +48,9 @@
 
     {%- for video in videos %}
     {#- Cada vídeo es { url, pie }; se acepta también un enlace suelto (formato antiguo). #}
-    {%- set urlVideo = video.url or video %}
+    {%- set urlVideo = video.url if video.url is defined else video %}
+    {#- Un vídeo sin enlace todavía (hueco preparado en el panel) no se muestra. #}
+    {%- if urlVideo %}
     {%- set reproductor %}
     <div class="video">
       <iframe width="100%" height="100%" src="{{ urlVideo | youtubeEmbed }}"
@@ -41,29 +65,24 @@
     {%- else %}
     {{- reproductor | safe }}
     {%- endif %}
+    {%- endif %}
     {%- endfor %}
 
     {%- if imagenes and imagenes.length %}
-    <div class="gallery">
-      {%- for img in imagenes %}
-      {%- set foto %}
-        {%- if img.enlace -%}
-        <a href="{{ img.enlace }}" target="_blank" rel="noopener"><img src="{{ img.imagen }}" alt="{{ img.pie or subtitulo }}"></a>
-        {%- else -%}
-        <img src="{{ img.imagen }}" alt="{{ img.pie or subtitulo }}">
-        {%- endif -%}
-      {%- endset %}
-      {%- if img.pie %}
-      <figure>
-        {{ foto | safe }}
-        <figcaption>{{ img.pie }}</figcaption>
-      </figure>
-      {%- else %}
-      {{ foto | safe }}
-      {%- endif %}
-      {%- endfor %}
-    </div>
+    {{ galeria(imagenes, subtitulo) }}
     {%- endif %}
+
+    {#- Galerías con pie: bloques de fotos con un texto común debajo. #}
+    {%- for bloque in galerias %}
+    {%- if bloque.imagenes and bloque.imagenes.length %}
+    <figure class="galeria-con-pie">
+    {{ galeria(bloque.imagenes, bloque.pie or subtitulo) }}
+      {%- if bloque.pie %}
+      <figcaption>{{ bloque.pie }}</figcaption>
+      {%- endif %}
+    </figure>
+    {%- endif %}
+    {%- endfor %}
   </div>
 {% include "footer.njk" %}
 </body>

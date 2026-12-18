@@ -99,8 +99,19 @@ h1{
   margin-bottom: 0;
 }
 
+/* Galería con pie (campo "Galerías con pie" del panel). */
+.galeria-con-pie {
+  margin: 0;
+}
+
+.gallery + .galeria-con-pie,
+.galeria-con-pie + .galeria-con-pie {
+  margin-top: 40px;
+}
+
 .gallery figcaption,
-.video-con-pie figcaption {
+.video-con-pie figcaption,
+.galeria-con-pie > figcaption {
   margin-top: 8px;
   font-size: 16px;
   line-height: 1.3;

@@ -119,6 +119,35 @@ content:
             label: Pie de foto (opcional)
             type: string
             description: 'Texto corto que aparece debajo de la imagen. Si se deja vacío, la imagen se muestra sin pie.'
+      - name: galerias
+        label: Galerías con pie
+        type: object
+        description: 'Bloques de fotos con un texto común debajo. Se muestran después de las imágenes, cada uno empezando en fila nueva.'
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{index}. {pie}'
+        fields:
+          - name: pie
+            label: Pie de la galería
+            type: string
+            description: 'Texto que aparece debajo del bloque de fotos.'
+          - name: imagenes
+            label: Imágenes
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{index}. {imagen}'
+            fields:
+              - name: imagen
+                label: Imagen
+                type: image
+                options:
+                  maxsize: 5MB
+              - name: enlace
+                label: Enlace (opcional)
+                type: string
 
   - name: grupos
     label: Grupos
