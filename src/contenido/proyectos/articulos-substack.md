@@ -8,7 +8,7 @@ categoria: src/contenido/categorias/copywriting.md
 orden: 2
 publicado: true
 videos:
-  - https://www.youtube.com/embed/c3kAiqQ0KVY?controls=0
+  - url: https://www.youtube.com/embed/c3kAiqQ0KVY?controls=0
 imagenes:
   - imagen: /assets/articulos-substack-colorimetria.png
     enlace: https://fanfanfatal.substack.com/p/c0361e83-1f53-4d3d-9e73-c0bec41a4ef1

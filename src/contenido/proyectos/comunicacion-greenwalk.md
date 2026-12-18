@@ -8,7 +8,7 @@ categoria: src/contenido/categorias/comunicacion.md
 orden: 3
 publicado: true
 videos:
-  - https://www.youtube.com/embed/CbI5IL7S1Ps?controls=0
+  - url: https://www.youtube.com/embed/CbI5IL7S1Ps?controls=0
 imagenes:
   - imagen: /assets/comunicacion-greenwalk.png
   - imagen: /assets/comunicacion-greenwalk2.png

@@ -25,10 +25,22 @@
     </div>
 
     {%- for video in videos %}
+    {#- Cada vídeo es { url, pie }; se acepta también un enlace suelto (formato antiguo). #}
+    {%- set urlVideo = video.url or video %}
+    {%- set reproductor %}
     <div class="video">
-      <iframe width="100%" height="100%" src="{{ video | youtubeEmbed }}"
-        title="Vídeo del portafolio" frameborder="0" allowfullscreen></iframe>
+      <iframe width="100%" height="100%" src="{{ urlVideo | youtubeEmbed }}"
+        title="{{ video.pie or 'Vídeo del portafolio' }}" frameborder="0" allowfullscreen></iframe>
     </div>
+    {%- endset %}
+    {%- if video.pie %}
+    <figure class="video-con-pie">
+      {{- reproductor | safe }}
+      <figcaption>{{ video.pie }}</figcaption>
+    </figure>
+    {%- else %}
+    {{- reproductor | safe }}
+    {%- endif %}
     {%- endfor %}
 
     {%- if imagenes and imagenes.length %}

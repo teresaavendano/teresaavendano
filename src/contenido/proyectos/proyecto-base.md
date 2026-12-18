@@ -8,7 +8,7 @@ categoria: src/contenido/categorias/comunicacion.md
 orden: 99
 publicado: false
 videos:
-  - https://www.youtube.com/watch?v=mHerhyTGN5U
+  - url: https://www.youtube.com/watch?v=mHerhyTGN5U
 imagenes:
   - imagen: /assets/comunicacion-brot.jpg
     enlace: /

@@ -83,9 +83,21 @@ content:
           media: false
       - name: videos
         label: Vídeos de YouTube
-        type: string
-        list: true
-        description: 'Pega el enlace normal de YouTube (https://www.youtube.com/watch?v=...).'
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{index}. {url}'
+        fields:
+          - name: url
+            label: Enlace de YouTube
+            type: string
+            required: true
+            description: 'Pega el enlace normal de YouTube (https://www.youtube.com/watch?v=...).'
+          - name: pie
+            label: Pie de vídeo (opcional)
+            type: string
+            description: 'Texto corto que aparece debajo del vídeo. Si se deja vacío, el vídeo se muestra sin pie.'
       - name: imagenes
         label: Imágenes
         type: object

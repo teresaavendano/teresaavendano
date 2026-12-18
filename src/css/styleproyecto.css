@@ -90,7 +90,17 @@ h1{
   display: block;
 }
 
-.gallery figcaption {
+/* Vídeo con pie (campo opcional "Pie de vídeo" del panel). */
+.video-con-pie {
+  margin: 0 0 24px;
+}
+
+.video-con-pie .video {
+  margin-bottom: 0;
+}
+
+.gallery figcaption,
+.video-con-pie figcaption {
   margin-top: 8px;
   font-size: 16px;
   line-height: 1.3;
