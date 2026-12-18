@@ -103,6 +103,10 @@ content:
             label: Enlace (opcional)
             type: string
             description: 'Si se rellena, al pulsar la imagen se abre este enlace (p. ej. un artículo de Substack).'
+          - name: pie
+            label: Pie de foto (opcional)
+            type: string
+            description: 'Texto corto que aparece debajo de la imagen. Si se deja vacío, la imagen se muestra sin pie.'
 
   - name: grupos
     label: Grupos

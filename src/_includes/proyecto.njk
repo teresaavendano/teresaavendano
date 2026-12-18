@@ -34,10 +34,20 @@
     {%- if imagenes and imagenes.length %}
     <div class="gallery">
       {%- for img in imagenes %}
-      {%- if img.enlace %}
-      <a href="{{ img.enlace }}" target="_blank" rel="noopener"><img src="{{ img.imagen }}" alt="{{ subtitulo }}"></a>
+      {%- set foto %}
+        {%- if img.enlace -%}
+        <a href="{{ img.enlace }}" target="_blank" rel="noopener"><img src="{{ img.imagen }}" alt="{{ img.pie or subtitulo }}"></a>
+        {%- else -%}
+        <img src="{{ img.imagen }}" alt="{{ img.pie or subtitulo }}">
+        {%- endif -%}
+      {%- endset %}
+      {%- if img.pie %}
+      <figure>
+        {{ foto | safe }}
+        <figcaption>{{ img.pie }}</figcaption>
+      </figure>
       {%- else %}
-      <img src="{{ img.imagen }}" alt="{{ subtitulo }}">
+      {{ foto | safe }}
       {%- endif %}
       {%- endfor %}
     </div>
