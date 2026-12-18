@@ -132,6 +132,27 @@ h1{
     justify-content: space-between;
   }
 
+  /* Título, subtítulo y año: con line-height de 12px, al pasar a dos líneas se montaban.
+     Ahora la línea mide 50px y los márgenes compensan los 38px extra (19px arriba y 19px abajo),
+     así que una cabecera de una sola línea queda exactamente donde estaba. */
+  h1 {
+    line-height: 50px;
+    margin-top: -19px;
+  }
+
+  .subtitulo {
+    line-height: 50px;
+    margin-top: 12px;
+    margin-bottom: 1px;
+  }
+
+  .fecha {
+    line-height: 50px;
+    margin-top: -19px;
+    margin-bottom: -19px;
+    white-space: nowrap;
+  }
+
   .text-block {
     width: 66%;
   }
