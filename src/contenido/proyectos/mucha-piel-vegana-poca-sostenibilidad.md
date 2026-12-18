@@ -7,6 +7,7 @@ color: "#9a9ba1"
 grupo: src/contenido/grupos/articulos-lamarea.md
 orden: 3
 publicado: true
+pdf: /assets/mucha-piel-vegana-poca-sostenibilidad.pdf
 imagenes:
   - imagen: /assets/mucha-piel-vegana-poca-sostenibilidad-1.jpg
   - imagen: /assets/mucha-piel-vegana-poca-sostenibilidad-2.jpg

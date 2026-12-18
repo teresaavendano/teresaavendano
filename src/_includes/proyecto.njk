@@ -44,6 +44,9 @@
 
     <div class="text-block">
       {{ content | safe }}
+      {%- if pdf %}
+      <p class="descarga"><a href="{{ pdf }}" download>{{ pdfTexto or "Descargar el artículo en PDF" }}</a></p>
+      {%- endif %}
     </div>
 
     {%- for video in videos %}

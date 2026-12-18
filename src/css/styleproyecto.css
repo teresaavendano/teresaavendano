@@ -289,3 +289,18 @@ html:has(.visor[open]) {
     transform: none;
   }
 }
+
+/* Enlace para descargar un PDF (campo "PDF para descargar" del panel). */
+.text-block .descarga {
+  font-size: 24px;
+}
+
+.descarga a {
+  color: inherit;
+}
+
+@media (max-width: 599px) {
+  .text-block .descarga {
+    font-size: 20px;
+  }
+}

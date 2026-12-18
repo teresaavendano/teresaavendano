@@ -4,7 +4,7 @@
 media:
   input: src/assets
   output: /assets
-  categories: [image]
+  categories: [image, document]
   rename: safe
 
 content:
@@ -81,6 +81,16 @@ content:
         type: rich-text
         options:
           media: false
+      - name: pdf
+        label: PDF para descargar (opcional)
+        type: file
+        options:
+          maxsize: 10MB
+        description: 'Sube un PDF (p. ej. el artículo publicado). Aparece un enlace para descargarlo debajo del texto.'
+      - name: pdfTexto
+        label: Texto del enlace al PDF (opcional)
+        type: string
+        description: 'Si se deja vacío: **Descargar el artículo en PDF**.'
       - name: videos
         label: Vídeos de YouTube
         type: object

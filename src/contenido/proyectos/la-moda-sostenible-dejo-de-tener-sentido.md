@@ -8,6 +8,7 @@ grupo: src/contenido/grupos/articulos-lamarea.md
 categoria: src/contenido/categorias/copywriting.md
 orden: 2
 publicado: true
+pdf: /assets/la-moda-sostenible-dejo-de-tener-sentido.pdf
 imagenes:
   - imagen: /assets/la-moda-sostenible-dejo-de-tener-sentido-1.jpg
   - imagen: /assets/la-moda-sostenible-dejo-de-tener-sentido-2.jpg
