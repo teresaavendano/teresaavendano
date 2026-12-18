@@ -3,7 +3,7 @@ tarjeta: Creación de contenidos y diseño gráfico / E·R·A·X
 titulo: Creación de contenidos y diseño gráfico /
 subtitulo: E·R·A·X
 fecha: 2025 - Actualidad
-color: "#9a9ba1"
+color: "#c7c8c9"
 grupo: src/contenido/grupos/erax.md
 orden: 2
 publicado: true
