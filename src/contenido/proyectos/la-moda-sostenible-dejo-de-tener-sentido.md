@@ -8,5 +8,9 @@ grupo: src/contenido/grupos/articulos-lamarea.md
 categoria: src/contenido/categorias/copywriting.md
 orden: 2
 publicado: true
+imagenes:
+  - imagen: /assets/la-moda-sostenible-dejo-de-tener-sentido-1.jpg
+  - imagen: /assets/la-moda-sostenible-dejo-de-tener-sentido-2.jpg
+  - imagen: /assets/la-moda-sostenible-dejo-de-tener-sentido-3.jpg
 ---
 Texto publicado en la revista en papel de La Marea en el año 2025. El artículo periodístico abre un debate sobre si hemos olvidado la importancia de la sostenibilidad en la moda.
