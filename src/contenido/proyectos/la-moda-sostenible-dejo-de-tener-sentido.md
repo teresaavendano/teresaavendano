@@ -3,7 +3,7 @@ tarjeta: La moda sostenible dejó de tener sentido
 titulo: Artículos /
 subtitulo: La moda sostenible dejó de tener sentido - La marea
 fecha: "2025"
-color: "#000000"
+color: "#9a9ba1"
 grupo: src/contenido/grupos/articulos-lamarea.md
 categoria: src/contenido/categorias/copywriting.md
 orden: 2
