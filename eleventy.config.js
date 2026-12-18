@@ -74,6 +74,28 @@ export default function (eleventyConfig) {
 
   // Los enlaces externos del texto se abren en otra pestaña, como en la web original.
   eleventyConfig.amendLibrary("md", (md) => {
+    // El editor de Pages CMS guarda el subrayado como ++texto++: lo convertimos en <u>texto</u>.
+    md.inline.ruler.before("emphasis", "subrayado", (state, silent) => {
+      const inicio = state.pos;
+      const src = state.src;
+      // Como en la cursiva: el ++ de apertura va pegado al texto siguiente y el de cierre al anterior.
+      if (!src.startsWith("++", inicio) || /\s|\+/.test(src[inicio + 2] || " ")) return false;
+      let fin = src.indexOf("++", inicio + 3);
+      while (fin !== -1 && /\s/.test(src[fin - 1])) fin = src.indexOf("++", fin + 1);
+      if (fin === -1 || fin + 2 > state.posMax) return false;
+      if (!silent) {
+        state.push("u_open", "u", 1);
+        const maxAnterior = state.posMax;
+        state.pos = inicio + 2;
+        state.posMax = fin;
+        state.md.inline.tokenize(state);
+        state.posMax = maxAnterior;
+        state.push("u_close", "u", -1);
+      }
+      state.pos = fin + 2;
+      return true;
+    });
+
     const porDefecto =
       md.renderer.rules.link_open || ((tokens, i, opts, env, self) => self.renderToken(tokens, i, opts));
     md.renderer.rules.link_open = (tokens, i, opts, env, self) => {
