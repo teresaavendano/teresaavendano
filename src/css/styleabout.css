@@ -20,9 +20,9 @@ body {
 }
 
 @media (max-width: 769px) {
-container{
-  padding: 30px;
-}
+  .container {
+    padding: 30px 30px 150px; /* abajo, hueco para el footer fijo */
+  }
 }
 
 
