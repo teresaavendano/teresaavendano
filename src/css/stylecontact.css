@@ -10,7 +10,7 @@ body {
   margin: 50px auto;
   background: blue;
   border-radius: 40px 40px 0 0;
-  padding: 30px;
+  padding: 40px;
   padding-bottom: 250px;
   box-shadow: rgb(219, 219, 219) 0px -2px 15px;
   box-shadow: none;
@@ -19,7 +19,11 @@ body {
   justify-content: space-between;
 }
 
-
+@media (max-width: 769px) {
+container{
+  padding: 30px;
+}
+}
 
 
 .text-block {
