@@ -5,6 +5,7 @@ subtitulo: Mucha piel vegana, poca sostenibilidad - Climática
 fecha: "2026"
 color: "#9a9ba1"
 grupo: src/contenido/grupos/articulos-lamarea.md
+categoria: src/contenido/categorias/copywriting.md
 orden: 3
 publicado: true
 pdf: /assets/mucha-piel-vegana-poca-sostenibilidad.pdf
