@@ -1,8 +1,8 @@
 ---
+tarjeta: Artículos / Substack
 titulo: Artículos y Narrativa /
 subtitulo: Nuestras cosas
-tarjeta: Artículos / Substack
-fecha: "2020 - 2025"
+fecha: 2020 - actualidad
 color: "#FDC8FE"
 categoria: src/contenido/categorias/copywriting.md
 orden: 2
