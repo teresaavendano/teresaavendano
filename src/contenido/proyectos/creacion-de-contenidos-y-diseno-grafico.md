@@ -1,5 +1,5 @@
 ---
-tarjeta: Creación de contenidos y diseño gráfico / E·R·A·X
+tarjeta: Creación de contenidos y diseño gráfico
 titulo: Creación de contenidos y diseño gráfico /
 subtitulo: E·R·A·X
 fecha: 2025 - Actualidad
