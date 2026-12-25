@@ -1,8 +1,8 @@
 ---
+tarjeta: Ilustración / Pasteles
 titulo: Ilustración /
 subtitulo: Pasteles - Autorretratos
-tarjeta: Ilustración / Pasteles
-fecha: "2024 - 2025"
+fecha: 2024 - actualidad
 color: "#FDA88A"
 categoria: src/contenido/categorias/ilustracion.md
 orden: 1
