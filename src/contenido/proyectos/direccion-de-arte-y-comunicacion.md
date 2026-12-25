@@ -2,8 +2,8 @@
 tarjeta: Dirección de Arte y Comunicación / E·R·A·X
 titulo: Dirección de Arte y Comunicación /
 subtitulo: E·R·A·X
-fecha: 2025 - Actualidad
-color: "#9a9ba5"
+fecha: 2025 - actualidad
+color: "#ef4a4a"
 grupo: src/contenido/grupos/erax.md
 orden: 1
 publicado: true
