@@ -2,7 +2,7 @@
 tarjeta: Creación de contenidos y diseño gráfico
 titulo: Creación de contenidos y diseño gráfico /
 subtitulo: E·R·A·X
-fecha: 2025 - Actualidad
+fecha: 2025 - actualidad
 color: "#c2f9fa"
 grupo: src/contenido/grupos/erax.md
 orden: 2
