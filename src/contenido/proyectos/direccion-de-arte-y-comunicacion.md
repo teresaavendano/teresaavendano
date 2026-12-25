@@ -1,5 +1,5 @@
 ---
-tarjeta: Dirección de arte y comunicación / E·R·A·X
+tarjeta: "Dirección de arte y comunicación "
 titulo: Dirección de arte y comunicación /
 subtitulo: E·R·A·X
 fecha: 2025 - actualidad
