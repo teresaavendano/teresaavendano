@@ -3,7 +3,7 @@ tarjeta: Comunicación y Dirección Creativa / Brot
 titulo: Comunicación y Dirección Creativa /
 subtitulo: Brot
 fecha: "2025"
-color: "#6BB7DE"
+color: "#eda3ff"
 categoria: src/contenido/categorias/comunicacion.md
 orden: 1
 publicado: true
