@@ -1,6 +1,6 @@
 ---
-tarjeta: Dirección de Arte y Comunicación / E·R·A·X
-titulo: Dirección de Arte y Comunicación /
+tarjeta: Dirección de arte y comunicación / E·R·A·X
+titulo: Dirección de arte y comunicación /
 subtitulo: E·R·A·X
 fecha: 2025 - actualidad
 color: "#ef4a4a"
