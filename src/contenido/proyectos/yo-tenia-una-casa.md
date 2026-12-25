@@ -1,10 +1,11 @@
 ---
+tarjeta: Yo tenía una casa
 titulo: Artículos /
 subtitulo: Yo tenía una casa - La Marea
-tarjeta: Yo tenía una casa
 fecha: "2025"
 color: "#6278F2"
 grupo: src/contenido/grupos/articulos-lamarea.md
+categoria: src/contenido/categorias/copywriting.md
 orden: 1
 publicado: true
 imagenes:
