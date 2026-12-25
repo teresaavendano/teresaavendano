@@ -3,7 +3,7 @@ tarjeta: Mucha piel vegana, poca sostenibilidad
 titulo: Artículos /
 subtitulo: Mucha piel vegana, poca sostenibilidad - Climática
 fecha: "2026"
-color: "#9a9ba1"
+color: "#e1b7ff"
 grupo: src/contenido/grupos/articulos-lamarea.md
 categoria: src/contenido/categorias/copywriting.md
 orden: 3
